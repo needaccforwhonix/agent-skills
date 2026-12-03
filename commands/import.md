@@ -24,7 +24,7 @@ Import one or more CSV, JSON, JSONL, or PDF files into a Weaviate collection wit
    uv run ${CLAUDE_PLUGIN_ROOT}/skills/weaviate/scripts/import.py FILE --collection "CollectionName"
    ```
 
-2. **PDF** — collection is created automatically on first run (multimodal schema with `ModernVBERT/colmodernvbert`); subsequent runs append to it. A PDF import that has to create its collection is refused on a free-tier cluster; see [Free-Tier Clusters](../skills/weaviate/SKILL.md#free-tier-clusters).
+2. **PDF** — collection is created automatically on first run (multimodal schema with `ModernVBERT/colmodernvbert`); subsequent runs append to it. A PDF import that has to create its collection is refused on a free-tier database; see [Free-Tier Databases](../skills/weaviate/SKILL.md#free-tier-databases).
    ```bash
    uv run ${CLAUDE_PLUGIN_ROOT}/skills/weaviate/scripts/import.py FILE.pdf --collection "CollectionName"
    ```
@@ -68,7 +68,7 @@ Import one or more CSV, JSON, JSONL, or PDF files into a Weaviate collection wit
 | `--mapping` / `-m` | — | JSON object mapping file columns/keys to property names |
 | `--skip-fields` | — | Comma-separated field names to exclude (e.g. `id,created_at`) |
 | `--tenant` / `-t` | — | Tenant name for multi-tenant collections |
-| `--batch-size` / `-b` | `100` | Objects per batch |
+| `--batch-size` / `-b` | `100` | Report progress every N objects |
 | `--image-field` / `-i` | `doc_page` | BLOB property name for base64 page images (PDF only) |
 | `--json` | `false` | Output results as JSON |
 
@@ -93,5 +93,5 @@ Requires `poppler` on the system:
 ## Environment
 
 Requires:
-- `WEAVIATE_URL`: Weaviate Cloud cluster URL
+- `WEAVIATE_URL`: Weaviate Cloud database URL
 - `WEAVIATE_API_KEY`: API key for authentication
